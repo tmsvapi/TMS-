@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tirupati Multi Solution | IT Security & Cyber Products</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;scroll-behavior:smooth;}
+body{background:#0a0f1c;color:#fff;overflow-x:hidden;}
+
+/* CYBER GRID BACKGROUND */
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+background-size:40px 40px;
+animation:gridMove 10s linear infinite;
+z-index:-1;
+}
+@keyframes gridMove{from{background-position:0 0;}to{background-position:40px 40px;}}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:white;
+color:#222;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+header img{height:55px;}
+
+nav a{
+margin-left:25px;
+text-decoration:none;
+color:#0077b6;
+font-weight:bold;
+position:relative;
+transition:.3s;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+width:0%;
+height:2px;
+background:#0077b6;
+left:0;
+bottom:-5px;
+transition:.4s;
+}
+nav a:hover::after{width:100%;}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(135deg,#001f3f,#0077b6);
+}
+
+.hero h1{
+font-size:3.5rem;
+margin-bottom:20px;
+background:linear-gradient(to right,#00ffff,#00bcd4);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{font-size:1.2rem;margin-bottom:30px;}
+
+.btn{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#00bcd4;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{background:#00ffff;transform:scale(1.05);}
+
+/* SECTION ANIMATION */
+section{
+padding:80px 60px;
+text-align:center;
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+section.show{opacity:1;transform:translateY(0);}
+
+/* SERVICES */
+.services{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+background:rgba(0,255,255,0.05);
+padding:30px;
+width:300px;
+border-radius:20px;
+box-shadow:0 15px 30px rgba(0,255,255,0.1);
+transition:.4s;
+}
+
+.card:hover{transform:translateY(-10px) scale(1.05);}
+.card i{font-size:35px;margin-bottom:15px;color:#00ffff;}
+
+.card h3 a{
+color:#fff;
+text-decoration:none;
+transition:.3s;
+}
+
+.card h3 a:hover{color:#00ffff;}
+
+/* PRODUCTS */
+.products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+}
+
+.product-card{
+background:rgba(0,255,255,0.05);
+border-radius:20px;
+box-shadow:0 15px 30px rgba(0,255,255,0.1);
+padding:30px;
+width:280px;
+text-align:center;
+transition:all .4s ease;
+}
+
+.product-card i{
+font-size:40px;
+color:#00bcd4;
+margin-bottom:15px;
+}
+
+.product-card h3{
+margin-bottom:10px;
+}
+
+.product-card p{
+font-size:14px;
+color:#cfd8dc;
+margin-bottom:15px;
+line-height:1.5;
+}
+
+.product-btn{
+display:inline-block;
+padding:8px 18px;
+border-radius:20px;
+background:#00bcd4;
+color:white;
+text-decoration:none;
+font-size:14px;
+transition:.3s;
+}
+
+.product-btn:hover{
+background:#00ffff;
+}
+
+.product-card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 0 25px #00ffff;
+}
+
+/* ACHIEVEMENTS */
+.achievements{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.achievement-box{
+background:rgba(0,255,255,0.05);
+padding:30px;
+width:220px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,255,255,0.1);
+text-align:center;
+transition:.4s;
+}
+
+.achievement-box:hover{
+transform:scale(1.08);
+box-shadow:0 0 25px #00ffff;
+}
+
+.achievement-box i{
+font-size:35px;
+color:#00ffff;
+margin-bottom:10px;
+}
+
+.achievement-box h3{
+font-size:32px;
+color:#00ffff;
+}
+
+/* PARTNERS SLIDING SECTION */
+.partners-wrapper{
+overflow:hidden;
+margin-top:60px;
+padding:40px 0;
+background:rgba(0,255,255,0.03);
+border-radius:20px;
+}
+
+.partners-slider{
+display:flex;
+gap:40px;
+animation:slide 20s linear infinite;
+}
+
+.partner-logo{
+width:120px;
+height:auto;
+flex-shrink:0;
+transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.partner-logo:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #00ffff;
+}
+
+@keyframes slide{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+/* CONTACT */
+.contact-info{font-size:1.2rem;margin:15px 0;}
+.contact-info span{font-weight:bold;color:#00ffff;}
+.contact-info a{color:#00bcd4;text-decoration:none;}
+
+footer{text-align:center;padding:20px;background:#001f3f;}
+
+.social-icons a{
+color:#00ffff;
+margin:0 15px;
+font-size:30px;
+transition:.3s;
+}
+
+.social-icons a:hover{color:#00bcd4;transform:translateY(-5px);}
+
+@media(max-width:768px){
+.services,.products{flex-direction:column;align-items:center;}
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<img src="logo.png" alt="Logo">
+<nav>
+<a href="#">Home</a>
+<a href="#services">Services</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Tirupati Multi Solution</h1>
+<p>Advanced IT Security Solutions & Premium Cyber Products</p>
+<button class="btn">Get Started</button>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+
+<div class="card">
+<i class="fas fa-network-wired"></i>
+<h3><a href="structured networking.php.html">Structured Networking</a></h3>
+<p>Professional LAN/WAN setup, VLAN configuration, SDWAN Integration and scalable network infrastructure.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-shield-halved"></i>
+<h3><a href="network-security.php.html">Network Security</a></h3>
+<p>Firewall protection, intrusion detection, VPN setup, and continuous monitoring.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-cloud"></i>
+<h3><a href="cloud-security.php.html">Cloud Security</a></h3>
+<p>Secure cloud deployment, data encryption, and automated backup solutions.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-user-secret"></i>
+<h3><a href="penetration-testing.php.html">Penetration Testing</a></h3>
+<p>Simulated cyber attacks to identify vulnerabilities before hackers do.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-lock"></i>
+<h3><a href="data-protection.php.html">Data Protection</a></h3>
+<p>Advanced encryption, backup systems, and disaster recovery planning.</p>
+</div>
+<div class="card">
+<i class="fas fa-network-wired"></i>
+<h3><a href="EPP.html">Endpoint Protection Platform</a></h3>
+<p>Antivirus / Anti-malware, Data Protection, Threat Detection,etc.</p>
+</div>
+
+</div>
+</section>
+
+<section id="products">
+<h2>Our Products</h2>
+
+<div class="products">
+
+<div class="product-card">
+<i class="fas fa-shield-alt"></i>
+<h3>CyberShield Firewall</h3>
+<p>Enterprise-level firewall that protects networks from malware, hackers, and unauthorized access.</p>
+<a href="firewall.html" class="product-btn">Learn More</a>
+</div>
+
+<div class="product-card">
+<i class="fas fa-cloud"></i>
+<h3>CloudSecure Suite</h3>
+<p>Complete cloud protection platform including secure storage, access management, and backup.</p>
+<a href="cloud.html" class="product-btn">Learn More</a>
+</div>
+
+<div class="product-card">
+<i class="fas fa-lock"></i>
+<h3>DataGuard Encryption</h3>
+<p>Advanced encryption software to keep sensitive company data safe during transfer and storage.</p>
+<a href="dataguard.html" class="product-btn">Learn More</a>
+</div>
+
+<div class="product-card">
+<i class="fas fa-user-secret"></i>
+<h3>PentestPro Tools</h3>
+<p>Professional toolkit used by cybersecurity experts for vulnerability scanning and penetration testing.</p>
+<a href="penetrest.html" class="product-btn">Learn More</a>
+</div>
+
+</div>
+</section>
+
+<section id="achievements">
+<h2>Our Achievements</h2>
+
+<div class="achievements">
+
+<div class="achievement-box">
+<i class="fas fa-users"></i>
+<h3>100+</h3>
+<p>Happy Clients</p>
+</div>
+
+<div class="achievement-box">
+<i class="fas fa-project-diagram"></i>
+<h3>150+</h3>
+<p>Projects Completed</p>
+</div>
+
+</div>
+</section>
+
+<!-- PARTNERS SECTION -->
+<section id="partners">
+<h2>Our Partners</h2>
+<div class="partners-wrapper">
+<div class="partners-slider">
+<img src="Synology1.png" alt="SYNOLOGY" class="partner-logo">
+<img src="cisco.png" alt="CISCO" class="partner-logo">
+<img src="sophos.png" alt="sophos" class="partner-logo">
+<img src="fortinet.png" alt="FORTINET" class="partner-logo">
+<!-- Repeated for seamless sliding -->
+<img src="Qnap.png" alt="QNAP" class="partner-logo">
+<img src="Tp.png" alt="TP-LINK" class="partner-logo">
+<img src="Sequrite.png" alt="SEQURITE" class="partner-logo">
+<img src="Net.png" alt="NETGEAR" class="partner-logo">
+<img src="HPE.png" alt="HP ARUBA" class="partner-logo">
+<img src="watchguard.png" alt="WATCHGUARD" class="partner-logo">
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+
+<p class="contact-info">📧 Email: <span><a href="mailto:sales@tmsind.com">sales@tmsind.com</a></span></p>
+<p class="contact-info">📞 Phone: <span>+91 7201071717</span></p>
+
+<div class="social-icons">
+<a href="https://www.facebook.com/share/1BxXzr6onX/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+<a href="https://www.linkedin.com/in/tms-33848954"><i class="fab fa-linkedin-in"></i></a>
+<a href="https://www.instagram.com/tms_ind"><i class="fab fa-instagram"></i></a>
+</div>
+<div style="max-width:500px;margin:40px auto;text-align:left">
+
+<form action="https://formspree.io/f/xaqpqowz" method="POST">
+
+<input type="text" name="name" placeholder="Your Name" required
+style="width:100%;padding:12px;margin-bottom:10px;border-radius:6px;border:none;">
+
+<input type="email" name="email" placeholder="Your Email" required
+style="width:100%;padding:12px;margin-bottom:10px;border-radius:6px;border:none;">
+
+<input type="tel" name="phone" placeholder="Phone Number"
+style="width:100%;padding:12px;margin-bottom:10px;border-radius:6px;border:none;">
+
+<textarea name="message" placeholder="Your Message" required
+style="width:100%;padding:12px;margin-bottom:10px;border-radius:6px;border:none;height:120px;"></textarea>
+
+<button type="submit" class="btn">Send Inquiry</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Tirupati Multi Solution | All Rights Reserved
+</footer>
+
+<script>
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(section=>{
+const top=section.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+section.classList.add("show");
+}
+});
+});
+</script>
+
+</body>
+</html>
